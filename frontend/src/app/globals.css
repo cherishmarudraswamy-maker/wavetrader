@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #080b14;
+  color: #e6edf3;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2d3d;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d4a63;
+}
+
+/* ── Grid background ── */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(0, 180, 216, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Glow utilities ── */
+.glow-cyan {
+  box-shadow: 0 0 24px rgba(0, 180, 216, 0.18);
+}
+.glow-green {
+  box-shadow: 0 0 24px rgba(0, 230, 118, 0.18);
+}
+.glow-red {
+  box-shadow: 0 0 24px rgba(255, 23, 68, 0.18);
+}
+
+/* ── Card ── */
+.card {
+  @apply bg-terminal-card border border-terminal-border rounded-xl p-4;
+}
+.card-hover {
+  @apply card transition-all duration-200 hover:border-terminal-cyan/30 hover:bg-terminal-hover cursor-pointer;
+}
+
+/* ── Badges ── */
+.badge-positive {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium
+    bg-terminal-green/10 text-terminal-green border border-terminal-green/20;
+}
+.badge-negative {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium
+    bg-terminal-red/10 text-terminal-red border border-terminal-red/20;
+}
+.badge-neutral {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium
+    bg-text-muted/10 text-text-secondary border border-text-muted/20;
+}
+
+/* ── Tabular numbers ── */
+.font-numeric {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ── Recharts dark theme ── */
+.recharts-default-tooltip {
+  background-color: #0f1621 !important;
+  border: 1px solid #1e2d3d !important;
+  border-radius: 8px !important;
+}
+.recharts-tooltip-label {
+  color: #8b949e !important;
+  font-size: 11px !important;
+}
+.recharts-cartesian-axis-tick-value {
+  fill: #484f58 !important;
+  font-size: 11px !important;
+}
+.recharts-cartesian-grid line {
+  stroke: #1e2d3d !important;
+}
+
+/* ── Insight type colors ── */
+.insight-opportunity {
+  @apply border-l-2 border-terminal-green bg-terminal-green/5;
+}
+.insight-risk {
+  @apply border-l-2 border-terminal-red bg-terminal-red/5;
+}
+.insight-rebalance {
+  @apply border-l-2 border-terminal-amber bg-terminal-amber/5;
+}
+.insight-warning {
+  @apply border-l-2 border-terminal-orange bg-terminal-orange/5;
+}
+.insight-info {
+  @apply border-l-2 border-terminal-cyan bg-terminal-cyan/5;
+}
+
+/* ── Table ── */
+.data-table {
+  @apply w-full text-sm;
+}
+.data-table th {
+  @apply px-3 py-2 text-left text-[10px] font-medium text-text-muted uppercase tracking-wider
+    bg-terminal-elevated border-b border-terminal-border;
+}
+.data-table td {
+  @apply px-3 py-2.5 border-b border-terminal-border/50;
+}
+.data-table tr:hover td {
+  @apply bg-terminal-hover/50;
+}
+
+/* ── Input ── */
+.input-dark {
+  @apply bg-terminal-elevated border border-terminal-border rounded-lg px-3 py-2 text-sm
+    text-text-primary placeholder:text-text-muted
+    focus:outline-none focus:border-terminal-cyan/50 focus:ring-1 focus:ring-terminal-cyan/20
+    transition-colors;
+}
+
+/* ── Button variants ── */
+.btn-primary {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+    bg-terminal-cyan text-terminal-base
+    hover:bg-terminal-cyan-bright
+    transition-colors duration-150;
+}
+.btn-secondary {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+    bg-terminal-hover border border-terminal-border text-text-primary
+    hover:border-terminal-cyan/30 hover:bg-terminal-card
+    transition-colors duration-150;
+}
+.btn-ghost {
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm
+    text-text-secondary hover:text-text-primary hover:bg-terminal-hover
+    transition-colors duration-150;
+}
